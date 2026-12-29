@@ -80,7 +80,6 @@ button {
 button > span {
   display: flex;
   align-items: center;
-  min-height: 24px;
 }
 
 .light-mode .when-dark,
@@ -204,6 +203,7 @@ footer {
 
   img {
     display: block;
+    align-self: start;
     justify-self: end;
     width: 200px;
     height: 200px;
