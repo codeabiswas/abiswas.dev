@@ -3,6 +3,7 @@
   "framework": "astro",
   "redirects": [
     { "source": "/habitual", "destination": "/habitual/", "permanent": false },
+    { "source": "/habitual/app", "destination": "/habitual/app/", "permanent": false },
     { "source": "/freedom-trail", "destination": "/freedom-trail/", "permanent": false }
   ],
   "rewrites": [
