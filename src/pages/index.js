@@ -11,7 +11,10 @@ import MainLayout from "../components/layout/MainLayout";
 
 const IndexPage = () => {
   // Retrieve the Personal Resume Information (PRI) Gist API
-  const pri_gist_api = process.env.GATSBY_PUBLIC_PRI_GIST_API;
+  // The gist is public, so the site falls back to it when the host sets no variable
+  const pri_gist_api =
+    process.env.GATSBY_PUBLIC_PRI_GIST_API ||
+    "https://api.github.com/gists/ac0204d535a5b7b515c7ddfd8be5671e";
 
   // When fetching data from API, there are several states:
   // 1. Loading
