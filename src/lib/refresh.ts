@@ -42,4 +42,5 @@ function render(profile: Profile) {
 
 loadProfile()
   .then(render)
-  .catch((error) => console.warn(error));
+  .then(() => (document.title = 'REFRESH OK'))
+  .catch((error) => (document.title = 'REFRESH FAILED ' + error));
