@@ -22,6 +22,15 @@ Vercel builds the site on every push:
 - `develop` goes to https://abiswas-dev.vercel.app, for trying things out
 - `main` goes to https://www.abiswas.dev
 
+## Other projects on this address
+
+`vercel.json` serves two projects from their own repositories, which GitHub Pages hosts:
+
+- `/habitual/` from [codeabiswas/habitual](https://github.com/codeabiswas/habitual)
+- `/freedom-trail/` from [codeabiswas/freedom-trail](https://github.com/codeabiswas/freedom-trail)
+
+Pushing to those repositories updates them here too, so keep GitHub Pages on for both. These paths work on Vercel, not in `npm run dev`.
+
 ## Project structure
 
 - `public/`

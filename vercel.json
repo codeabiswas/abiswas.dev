@@ -1,4 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "astro"
+  "framework": "astro",
+  "redirects": [
+    { "source": "/habitual", "destination": "/habitual/", "permanent": false },
+    { "source": "/freedom-trail", "destination": "/freedom-trail/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/habitual/(.*)", "destination": "https://codeabiswas.github.io/habitual/$1" },
+    { "source": "/freedom-trail/(.*)", "destination": "https://codeabiswas.github.io/freedom-trail/$1" }
+  ]
 }
