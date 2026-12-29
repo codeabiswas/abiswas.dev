@@ -1,0 +1,53 @@
+---
+import ContactLink from "../components/ContactLink.astro";
+import Header from "../components/Header.astro";
+import Layout from "../layouts/Layout.astro";
+import { loadProfile, splitHeading } from "../lib/profile";
+
+const profile = await loadProfile();
+const [headingStart, headingEnd] = splitHeading(profile);
+const linkTypes = ["resume", "linkedin", "github", "music", "email", ""];
+---
+
+<Layout>
+  <Header />
+
+  <h2 class="intro">
+    My name is <span class="highlight" data-profile="firstName">{profile.firstName}</span> and my passion is
+  </h2>
+  <h1><span data-profile="headingStart">{headingStart}</span><span class="highlight" data-profile="headingEnd">{headingEnd}</span></h1>
+
+  <div class="text-blurb" data-profile="description">
+    {profile.description.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+
+  <div class="links-and-picture">
+    <section>
+      <h2 class="links-heading">Learn more through my</h2>
+      <ul data-profile="contacts">
+        {profile.contacts.map((contact) => <ContactLink {...contact} />)}
+      </ul>
+    </section>
+    <img
+      src={profile.profilePictureUrl}
+      alt={`Profile picture of ${profile.firstName} ${profile.lastName}`}
+      width="200"
+      height="200"
+      data-profile="picture"
+    />
+  </div>
+
+  <footer>
+    <span>Made with ❤️ by Andrei Biswas | <span id="year">{new Date().getFullYear()}</span></span>
+  </footer>
+
+  {/* One empty link per icon, copied by refresh.ts when the gist has changed */}
+  {linkTypes.map((type) => (
+    <template data-link={type}><ContactLink accountType={type} url="" description="" /></template>
+  ))}
+</Layout>
+
+<script>
+  import "../lib/refresh";
+  document.getElementById("year")!.textContent = `${new Date().getFullYear()}`;
+</script>

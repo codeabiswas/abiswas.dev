@@ -1,10 +1,11 @@
 node_modules/
-.cache/
-public
+dist/
+.astro/
+.vercel/
 .vscode/
 .DS_Store
 src/.DS_Store
 
 # Ignore environment variables
-.env.development
-.env.production
+.env
+.env.*

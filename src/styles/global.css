@@ -1,0 +1,248 @@
+/* Catppuccin colors: Latte for light mode, Mocha for dark mode */
+.light-mode {
+  color-scheme: light;
+  --background-color: #eff1f5;
+  --text-color: #4c4f69;
+  --heading-color: #df8e1d;
+  --highlight-color: #dd7878;
+  --link-color: #1e66f5;
+}
+
+.dark-mode {
+  color-scheme: dark;
+  --background-color: #1e1e2e;
+  --text-color: #cdd6f4;
+  --heading-color: #f9e2af;
+  --highlight-color: #f2cdcd;
+  --link-color: #89b4fa;
+}
+
+:root {
+  --text-font: "Alata", sans-serif;
+  --heading-font: "Playfair Display Variable", serif;
+  --small-caps-font: "Playfair Display SC", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--text-font);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  margin: 58px 0;
+}
+
+.logo {
+  display: flex;
+  margin-right: 14px;
+  color: var(--highlight-color);
+  font-size: 42px;
+}
+
+.logo-text {
+  font-size: 21px;
+}
+
+button {
+  margin-left: auto;
+  padding: 7px;
+  border: 1px solid var(--text-color);
+  border-radius: 7px;
+  background-color: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button > span {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.light-mode .when-dark,
+.dark-mode .when-light {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
+/* Text */
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--heading-font);
+  line-height: 1.2;
+}
+
+h1 {
+  color: var(--heading-color);
+  font-size: calc(1.475rem + 2.7vw);
+  font-weight: 400;
+}
+
+h1.plain {
+  font-size: calc(1.375rem + 1.5vw);
+  font-weight: 600;
+}
+
+.intro {
+  margin-bottom: 7px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.highlight {
+  color: var(--highlight-color);
+}
+
+p {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.text-blurb {
+  margin: 21px 0 42px;
+}
+
+.text-blurb p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--link-color);
+}
+
+/* Links and picture */
+.links-and-picture {
+  display: grid;
+  align-items: center;
+}
+
+.links-heading {
+  margin-bottom: 14px;
+  font-family: var(--small-caps-font);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+}
+
+li:not(:last-child) {
+  margin-bottom: 12px;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: 7px;
+  font-size: 1.25rem;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* The picture and the light bulb don't show on phones */
+img,
+button .icon {
+  display: none;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  margin: 58px 0;
+  font-size: 13px;
+}
+
+@media (min-width: 576px) {
+  main {
+    max-width: 540px;
+  }
+
+  .links-and-picture {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  img {
+    display: block;
+    justify-self: end;
+    width: 200px;
+    height: 200px;
+    border-radius: 21%;
+  }
+
+  button .icon {
+    display: flex;
+  }
+}
+
+@media (min-width: 768px) {
+  main {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 992px) {
+  main {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  main {
+    max-width: 1140px;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  h1.plain {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  main {
+    max-width: 1320px;
+  }
+}

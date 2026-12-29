@@ -1,0 +1,37 @@
+---
+import "@fontsource/alata/400.css";
+import "@fontsource-variable/playfair-display/wght.css";
+import "@fontsource/playfair-display-sc/400.css";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+const { title = "Andrei Biswas" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US" class="light-mode">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="Portfolio website for Andrei Biswas" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script is:inline>
+      // Runs before the first paint, so dark mode never flashes light
+      if (matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.className = "dark-mode";
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

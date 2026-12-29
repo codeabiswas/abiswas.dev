@@ -1,0 +1,25 @@
+---
+import Envelope from "../icons/envelope-at.svg";
+import FileText from "../icons/file-earmark-text.svg";
+import Github from "../icons/github.svg";
+import Linkedin from "../icons/linkedin.svg";
+import Music from "../icons/music-note-list.svg";
+import type { Contact } from "../lib/profile";
+
+type Props = Contact;
+const { accountType, url, description } = Astro.props;
+
+const icons: Record<string, typeof Envelope> = {
+  resume: FileText,
+  linkedin: Linkedin,
+  github: Github,
+  music: Music,
+  email: Envelope,
+};
+const Icon = icons[accountType];
+---
+
+<li>
+  <span class="icon">{Icon && <Icon aria-hidden="true" />}</span>
+  <a href={url} target="_blank" rel="noreferrer">{description}</a>
+</li>
